@@ -1,0 +1,41 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Xcode user state and build products
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+build/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcarchive
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node and Vite (web/)
+node_modules/
+dist/
+.vite/
+coverage/
+npm-debug.log*
+
+# Tauri / Rust (windows/)
+target/
+src-tauri/gen/
