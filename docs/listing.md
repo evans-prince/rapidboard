@@ -1,6 +1,6 @@
 # Listing text for AlternativeTo (and similar sites)
 
-Ready to paste. **Add the GitHub link after you push** (marked `[GitHub link]`).
+Ready to paste.
 AlternativeTo asks you to sign in to add an app; nothing here has been posted.
 
 ## Name
@@ -9,7 +9,7 @@ Rapidboard
 
 ## Website / download
 
-[GitHub link] (the repository's Releases page once you attach a build)
+https://github.com/evans-prince/rapidboard (add https://github.com/evans-prince/rapidboard/releases once you attach a built app)
 
 ## Short description (one line)
 

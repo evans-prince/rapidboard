@@ -2,7 +2,7 @@
 
 A Rapidboard board file is an ordinary **zip archive** with a `.rapidboard` extension. Any app or language that can read zip and JSON can open, show, edit and write boards, so a future Android, iPhone, Windows or web version, or someone else's app, can work with the same files.
 
-> **Older names.** The app was called Driftboard until version 1.7. Files from then use the `.driftboard` extension and `"format": "driftboard"`, and are otherwise identical. Readers should accept both, and writers should write the new names.
+> **Older names.** The app was developed as Driftboard before its first public release. Files from those builds use the `.driftboard` extension and `"format": "driftboard"`, and are otherwise identical. Readers should accept both, and writers should write the new names.
 
 Rename a board to `.zip` and you can look inside it with any unzip tool.
 
@@ -127,7 +127,7 @@ Every shape is drawn to fill the item's frame. An app that doesn't know a shape 
 ```
 
 - `paths`: SVG path data (the `d` attribute), drawn in a square from 0,0 to `viewBox`,`viewBox` and stretched to fill the item's frame. Fill every path with the item's `fill` using the nonzero rule, then outline with `stroke` if set.
-- `bounds`: optional `[[x, y], [width, height]]`. When present, stretch that part of the viewBox (not the whole square) to fill the item's frame. Rapidboard 1.3 sets it so a shape's frame fits its outline tightly.
+- `bounds`: optional `[[x, y], [width, height]]`. When present, stretch that part of the viewBox (not the whole square) to fill the item's frame. Rapidboard sets it so a shape's frame fits its outline tightly.
 - `evenOdd`: optional bool. When true, fill with the even-odd rule instead of nonzero.
 - `name`: the shape's name in Rapidboard's library, for display only. Everything needed to draw it is in `paths`. Shapes made by combining others have names starting with `custom-`.
 - Rapidboard's library comes from Phosphor Icons (MIT License). An app that can't read SVG paths can draw the fallback in `shape`.
@@ -193,7 +193,7 @@ Each stroke may have a `brush`: `"pen"` (thinner at the ends), `"monoline"` (eve
 - `style`: `"straight"`, `"curved"` or `"elbow"` (right angles).
 - `startHead`, `endHead`: `"none"`, `"arrow"` (open), `"triangle"` (filled) or `"circle"`.
 - Each end is either **attached** (`itemID` and `side` set) or **free** (only `point`).
-  - An attached end follows the item when it moves. Since Rapidboard 1.7 it is drawn where a line from the item's center toward the other end (the other item's center, or the free point) leaves the item's outline, a few points outside it, so lines never cross the shapes they join. For `elbow` lines it leaves from the middle of the side that faces the other end. `side` (`top`, `right`, `bottom` or `left`) records the side the line was first attached to; older readers put the end at the middle of that side, after the item's rotation, which is also acceptable.
+  - An attached end follows the item when it moves. Rapidboard draws it where a line from the item's center toward the other end (the other item's center, or the free point) leaves the item's outline, a few points outside it, so lines never cross the shapes they join. For `elbow` lines it leaves from the middle of the side that faces the other end. `side` (`top`, `right`, `bottom` or `left`) records the side the line was first attached to; early development builds put the end at the middle of that side, after the item's rotation, which is also acceptable.
   - `point` is always present: for attached ends it is the last known position, so the line still makes sense if the item is missing.
 - Curved lines leave each attached end straight out from the outline, then curve toward the other end.
 - `bend` (optional, a point `[x, y]`): for curved lines, how far the middle of the line is pulled away from the midpoint of a straight line between the ends. With a bend, the line is the quadratic curve through `start`, `midpoint + bend` and `end`. Attached ends then face the bend point. Ignored for straight and elbow lines.
@@ -202,7 +202,7 @@ Each stroke may have a `brush`: `"pen"` (thinner at the ends), `"monoline"` (eve
 
 ## Reading older files
 
-Version 1.0 (then called Driftboard) wrote version 1 files: the bytes `DRIFTBOARD1` followed by zlib-compressed JSON with images and PDFs inline as base64 (`imageData` and `pdfData` fields). Rapidboard still reads them. Plain JSON files (starting with `{`) with inline base64 media are also accepted, which is handy for scripts.
+The earliest development builds (then called Driftboard) wrote version 1 files: the bytes `DRIFTBOARD1` followed by zlib-compressed JSON with images and PDFs inline as base64 (`imageData` and `pdfData` fields). Rapidboard still reads them. Plain JSON files (starting with `{`) with inline base64 media are also accepted, which is handy for scripts.
 
 ## Writing a board from another app
 

@@ -21,8 +21,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.rapidboard.Rapidboard
         PRODUCT_NAME: Rapidboard
-        MARKETING_VERSION: "1.9"
-        CURRENT_PROJECT_VERSION: "9"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Rapidboard/Resources/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Rapidboard

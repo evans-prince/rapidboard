@@ -9,7 +9,7 @@ Free, offline whiteboard. **Available now for Mac**; a web version and then a Wi
 - **An open file format.** A board file is a zip with JSON and the original images, documented in [docs/FILE-FORMAT.md](docs/FILE-FORMAT.md), so other apps can read and write boards.
 - **For interviews and design sessions:** Rapidboard suits interviews where you **share your screen** (system design, whiteboard coding, walkthroughs). It has **no live co-editing**: the other person sees your screen but can't draw on your board.
 
-Rapidboard was called Driftboard until version 1.7. It still opens `.driftboard` files, and on first launch it copies boards and settings from the old app, leaving the old copies in place.
+Before its first public release, Rapidboard was developed under the name Driftboard. It still opens `.driftboard` files, and on first launch it copies boards and settings from those development builds, leaving the old copies in place.
 
 <!-- Screenshots: add images to docs/screenshots/ and link them here, for example:
 ![A board in Rapidboard](docs/screenshots/board.png)
@@ -17,7 +17,7 @@ Rapidboard was called Driftboard until version 1.7. It still opens `.driftboard`
 
 Rapidboard has its own name, icon, colors and wording. It is not affiliated with Apple and does not use Apple's artwork, icons or code. The layout (sidebar, toolbar, board) is a common Mac pattern built from standard macOS controls and SF Symbols.
 
-> **Status:** version 1.9. Rapidboard was written with an AI coding assistant on a machine without Xcode, then built and tested on a Mac. Please [open an issue](../../issues) if something doesn't build or behaves oddly.
+> **Status:** version 1.0, the first public release. Source: [github.com/evans-prince/rapidboard](https://github.com/evans-prince/rapidboard). Rapidboard was written with an AI coding assistant on a machine without Xcode, then built and tested on a Mac. Please [open an issue](https://github.com/evans-prince/rapidboard/issues) if something doesn't build or behaves oddly.
 
 ---
 
@@ -220,7 +220,7 @@ Boards are stored in `~/Library/Application Support/Rapidboard/` (one `.rapidboa
 
 ### The `.rapidboard` file
 
-A board file is a zip archive containing `board.json` (the board and its items), a `media` folder with the original images, PDFs and attached files, and a `preview.png`. The full spec is in [docs/FILE-FORMAT.md](docs/FILE-FORMAT.md). Unknown fields are ignored and missing ones get defaults, so files from other apps and later versions still open. Boards saved by version 1.0 are still read.
+A board file is a zip archive containing `board.json` (the board and its items), a `media` folder with the original images, PDFs and attached files, and a `preview.png`. The full spec is in [docs/FILE-FORMAT.md](docs/FILE-FORMAT.md). Unknown fields are ignored and missing ones get defaults, so files from other apps and later versions still open. Boards saved by early development builds are still read.
 
 ## If the build fails
 
