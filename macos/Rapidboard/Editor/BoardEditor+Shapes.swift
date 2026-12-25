@@ -298,14 +298,14 @@ extension BoardEditor {
             guard let data = item.imageData else { return nil }
             return (item.id, data)
         }
-        DispatchQueue.global(qos: .userInitiated).async {
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             var outputs: [UUID: Data] = [:]
             for (id, data) in inputs {
                 if let cut = BackgroundRemover.removeBackground(from: data) {
                     outputs[id] = cut
                 }
             }
-            DispatchQueue.main.async { [weak self] in
+            DispatchQueue.main.async {
                 guard let self else { return }
                 guard !outputs.isEmpty else {
                     NSSound.beep()

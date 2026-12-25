@@ -17,17 +17,41 @@ Before its first public release, Rapidboard was developed under the name Driftbo
 
 Rapidboard has its own name, icon, colors and wording. It is not affiliated with Apple and does not use Apple's artwork, icons or code. The layout (sidebar, toolbar, board) is a common Mac pattern built from standard macOS controls and SF Symbols.
 
-> **Status:** version 1.0, the first public release. Source: [github.com/evans-prince/rapidboard](https://github.com/evans-prince/rapidboard). Rapidboard was written with an AI coding assistant on a machine without Xcode, then built and tested on a Mac. Please [open an issue](https://github.com/evans-prince/rapidboard/issues) if something doesn't build or behaves oddly.
+> **Status:** version 1.0.1. Source: [github.com/evans-prince/rapidboard](https://github.com/evans-prince/rapidboard). Rapidboard was written with an AI coding assistant on a machine without Xcode, then built and tested on a Mac. Please [open an issue](https://github.com/evans-prince/rapidboard/issues) if something doesn't build or behaves oddly.
 
 ---
 
-## Requirements
+## Install on your Mac
+
+Needs macOS 14 Sonoma or later.
+
+1. Download **Rapidboard.zip** from the [latest release](https://github.com/evans-prince/rapidboard/releases/latest) and double-click it to unzip.
+2. Drag **Rapidboard.app** into your **Applications** folder.
+3. Open it. The first time, macOS says **"Apple could not verify “Rapidboard.app” is free of malware that may harm your Mac or compromise your privacy."** Click **Done**.
+4. Open **System Settings > Privacy & Security** and scroll down to **Security**. Next to the message saying Rapidboard was blocked, click **Open Anyway**.
+5. Confirm with your password or Touch ID, then click **Open Anyway** once more.
+
+You only do this once. After that, Rapidboard opens like any other app.
+
+**Why the warning appears:** Apple shows it for any downloaded app that isn't *notarized*. Notarizing needs a paid Apple Developer Program membership (99 USD a year), which this free project doesn't have yet. It isn't a sign that anything harmful was found. The full source is in this repository, so you can read it or build the app yourself (below).
+
+**Using Terminal instead:** after step 2, run
+
+```
+xattr -dr com.apple.quarantine /Applications/Rapidboard.app
+```
+
+macOS marks every downloaded file as "from the internet", and that mark is what triggers the check. This command removes the mark from this one app, so it opens straight away. Only do this for apps you trust.
+
+## Build from source
+
+### Requirements
 
 - macOS 14 Sonoma or later
 - Xcode 15 or later (free from the Mac App Store)
 - No Apple Developer account is needed to build and run it on your own Mac
 
-## Build and run
+### Build and run
 
 1. Clone the repository (`git clone` followed by the repository's address), or download it as a zip from GitHub's **Code** button and unzip it.
 2. Open the `macos` folder and double-click **`Rapidboard.xcodeproj`**. Xcode opens the project.
@@ -36,7 +60,7 @@ Rapidboard has its own name, icon, colors and wording. It is not affiliated with
 
 The project is set to "Sign to Run Locally", so you don't need to pick a team. If Xcode still asks about signing, open the project settings (click **Rapidboard** at the top of the file list), choose the **Rapidboard** target, open **Signing & Capabilities**, and either pick your personal team or set **Signing Certificate** to **Sign to Run Locally**.
 
-### Make a copy of the app you can keep and share
+#### Make a copy of the app you can keep and share
 
 1. In Xcode choose **Product > Archive**.
 2. When the Organizer window opens, select the archive and click **Distribute App**.
@@ -47,20 +71,7 @@ A quicker way for your own use: after **⌘R** works, choose **Product > Show Bu
 
 ## Sharing the app with other people
 
-You can zip `Rapidboard.app` and send it to anyone on macOS 14 or later.
-
-Because the app isn't notarized by Apple, macOS Gatekeeper will block it the first time it is opened. The person you send it to can open it like this (free, no account needed):
-
-1. In Finder, **right-click** (or Control-click) `Rapidboard.app` and choose **Open**.
-2. Click **Open** in the dialog that appears.
-
-On macOS 15 Sequoia and later the right-click route may only show **Done** or **Move to Trash**. In that case:
-
-1. Try to open the app once, then close the warning.
-2. Open **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to the message about Rapidboard.
-3. Confirm with your password or Touch ID.
-
-After that, the app opens normally.
+You can zip `Rapidboard.app` and send it to anyone on macOS 14 or later. They'll see the same warning the first time, and open it with the steps in [Install on your Mac](#install-on-your-mac).
 
 **To skip these warnings for everyone**, the app has to be signed with a Developer ID certificate and notarized by Apple. That needs a paid Apple Developer Program membership (99 USD a year). With a membership: set your team in Signing & Capabilities, turn on **Hardened Runtime**, then use **Product > Archive > Distribute App > Developer ID**, and Xcode notarizes it for you.
 

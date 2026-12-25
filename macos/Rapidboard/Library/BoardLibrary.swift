@@ -91,6 +91,8 @@ final class BoardLibrary: ObservableObject {
         loadIndex()
         loadFolders()
         purgeExpiredTrash()
+        // Only a brand-new library gets a board made for it: the welcome board.
+        // Launch never adds an empty board when boards already exist.
         if entries.isEmpty {
             createWelcomeBoard()
         }
@@ -307,8 +309,10 @@ final class BoardLibrary: ObservableObject {
         return board.id
     }
 
+    /// "Untitled", then "Untitled 2", "Untitled 3"… using the lowest number that no
+    /// board in the library uses. Boards in Recently Deleted don't count.
     private func nextUntitledName() -> String {
-        let titles = Set(entries.map(\.title))
+        let titles = Set(entries.filter { !$0.isDeleted }.map(\.title))
         if !titles.contains("Untitled") { return "Untitled" }
         var n = 2
         while titles.contains("Untitled \(n)") { n += 1 }
